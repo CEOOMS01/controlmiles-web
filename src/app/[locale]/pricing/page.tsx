@@ -5,8 +5,10 @@
 // ($9.99) or annual ($89.99 in Google Play, 25% off 12 months). The first
 // 15 days of a new account are full Premium with no card
 // (fn_profiles_start_trial); manual Start/Stop is part of Premium when the
-// driver turns automatic detection off. Notes below that mention Basic are
-// history.
+// driver turns automatic detection off. Without a subscription the app drops
+// to Simple mode (manual, 40 trips/month, 30 days of history, one emailed
+// report) -- shown as a note, never as a free plan. Notes below that mention
+// Basic are history.
 //
 // 2026-10-19: fleet Starter/Growth bullets follow the service x plan table
 // enforced by fn_org_features (DVIR moved to Starter; the trial runs at
@@ -152,6 +154,13 @@ export default async function PricingPage({
           {GIG_PLANS.map((p, i) => (
             <PlanCard key={p.name} plan={p} index={i} mostPopular={t("bestValue")} />
           ))}
+        </div>
+        <div
+          className="mt-6 max-w-3xl rounded-2xl border p-5"
+          style={{ borderColor: "var(--lg-line)", background: "var(--lg-bg-raised)" }}
+        >
+          <h3 className="text-base font-semibold">{t("simpleModeTitle")}</h3>
+          <p className="mt-1.5 text-sm leading-relaxed text-[var(--lg-ink-dim)]">{t("simpleModeNote")}</p>
         </div>
       </section>
 

@@ -116,6 +116,8 @@
       "oneChargeYear": "One payment a year; turn off renewal anytime in Google Play"
     },
     "disclaimer": "Prices in USD; taxes may apply. Not tax or financial advice.",
+    "simpleModeTitle": "After the trial: Simple mode",
+    "simpleModeNote": "If you don't subscribe, the app keeps working in Simple mode, with limits: you start and stop every trip yourself (up to 40 a month), 1 vehicle, the last 30 days of history and one report sent to your email. Premium brings back automatic trips, your whole history and unlimited reports.",
     "startTrial": "Start 15-day free trial"
   },
   "portalCta": {

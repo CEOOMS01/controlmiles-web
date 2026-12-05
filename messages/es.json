@@ -116,6 +116,8 @@
       "oneChargeYear": "Un solo pago al año; apaga la renovación cuando quieras en Google Play"
     },
     "disclaimer": "Precios en USD; pueden aplicar impuestos. Esto no es asesoramiento fiscal ni financiero.",
+    "simpleModeTitle": "Después de la prueba: Modo sencillo",
+    "simpleModeNote": "Si no te suscribes, la app sigue funcionando en Modo sencillo, con límites: inicias y terminas cada viaje tú (hasta 40 al mes), 1 vehículo, los últimos 30 días de historial y un solo reporte enviado a tu correo. Premium te devuelve los viajes automáticos, todo tu historial y reportes ilimitados.",
     "startTrial": "Prueba gratis 15 días"
   },
   "portalCta": {
