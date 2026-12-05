@@ -1,6 +1,13 @@
 // Olympus Mont Systems LLC - ControlMiles
 // src/app/pricing/page.tsx
 //
+// 2026-12-05 (user): Basic is gone. Gig drivers get Premium only, monthly
+// ($9.99) or annual ($89.99 in Google Play, 25% off 12 months). The first
+// 15 days of a new account are full Premium with no card
+// (fn_profiles_start_trial); manual Start/Stop is part of Premium when the
+// driver turns automatic detection off. Notes below that mention Basic are
+// history.
+//
 // 2026-10-19: fleet Starter/Growth bullets follow the service x plan table
 // enforced by fn_org_features (DVIR moved to Starter; the trial runs at
 // Growth).
@@ -60,30 +67,28 @@ const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], var
 
 const gigPlans = (t: Awaited<ReturnType<typeof getTranslations>>): Plan[] => [
   {
-    name: t("plans.basicName"),
-    price: "$5.99",
-    unit: t("perDriver"),
-    tagline: t("plans.basicTagline"),
-    features: [
-      t("features.gpsCarousel"),
-      t("features.perAppTagging"),
-      t("features.monthlySummary"),
-      t("features.pdfExport"),
-      t("features.oneVehicle"),
-    ],
-    cta: { label: t("startTrial"), href: "/app-required" },
-  },
-  {
     name: t("plans.premiumName"),
     price: "$9.99",
     unit: t("perDriver"),
     tagline: t("plans.premiumTagline"),
     features: [
-      t("features.everythingBasic"),
       t("features.autoDetection"),
+      t("features.manualMode"),
+      t("features.gpsCarousel"),
+      t("features.perAppTagging"),
+      t("features.monthlySummary"),
       t("features.unlimitedHistory"),
       t("features.fiveVehicles"),
     ],
+    cta: { label: t("startTrial"), href: "/app-required" },
+  },
+  {
+    name: t("plans.premiumAnnualName"),
+    price: "$89.99",
+    unit: t("perDriverYear"),
+    tagline: t("plans.premiumAnnualTagline"),
+    acquisition: t("plans.annualSaving"),
+    features: [t("features.everythingPremium"), t("features.oneChargeYear")],
     cta: { label: t("startTrial"), href: "/app-required" },
     highlight: true,
   },
@@ -145,7 +150,7 @@ export default async function PricingPage({
         </p>
         <div className="mt-6 grid gap-5 sm:grid-cols-2">
           {GIG_PLANS.map((p, i) => (
-            <PlanCard key={p.name} plan={p} index={i} mostPopular={t("mostPopular")} />
+            <PlanCard key={p.name} plan={p} index={i} mostPopular={t("bestValue")} />
           ))}
         </div>
       </section>

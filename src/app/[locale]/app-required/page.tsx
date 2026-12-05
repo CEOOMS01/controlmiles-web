@@ -11,8 +11,8 @@
 // longer matches what the web is for. This page replaces that redirect
 // target.
 //
-// 2026-10-07 (user rule: Basic/Premium are sold only in the app, fleets
-// only on the web with Stripe): this is also where the Basic/Premium
+// 2026-10-07 (user rule: gig plans are sold only in the app, fleets
+// only on the web with Stripe): this is also where the Premium
 // "Start 15-day free trial" buttons on /pricing land, so it is a real
 // download page now -- the way Gridwise sells Plus: price on the site,
 // button to the store, trial and billing in the app. It used to say "the
