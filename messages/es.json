@@ -136,10 +136,13 @@
     "steps": [
       "Descarga ControlMiles y crea tu cuenta.",
       "Tus primeros 15 días son Premium completo y gratis. Luego elige Premium mensual o anual en la app.",
-      "Al terminar la prueba, Google Play cobra tu suscripción. Cancela cuando quieras en Google Play."
+      "Si no te suscribes, la app sigue funcionando en Modo sencillo. Cancela tu suscripción cuando quieras en Google Play."
     ],
     "googlePlay": "Disponible en Google Play",
     "googlePlaySoon": "Muy pronto en Google Play",
+    "scanTitle": "¿Estás en la computadora? Escanea con tu teléfono",
+    "scanBody": "Apunta la cámara de tu Android al código para abrir ControlMiles en Google Play.",
+    "qrAlt": "Código QR para descargar ControlMiles en Google Play",
     "appStoreSoon": "App Store: muy pronto",
     "fleetNote": "¿Tienes una flota? El panel de controlmiles.com es para administradores de flotas.",
     "fleetLink": "Precios para flotas",

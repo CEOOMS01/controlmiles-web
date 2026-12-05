@@ -18,6 +18,12 @@
 // button to the store, trial and billing in the app. It used to say "the
 // app is coming soon" and "this website is for fleet admins" to people
 // who had just picked a plan.
+//
+// 2026-12-05 (user: on launch day the web must have the app's QR code and the
+// direct download link): both are built and wait behind PLAY_STORE_PUBLIC.
+// The QR is public/play-qr.svg, made once by scripts/make-play-qr.mjs, and is
+// shown only on wider screens: on a phone the button is the way in.
+import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { alternatesFor } from "@/i18n/metadata";
 import { Link } from "@/i18n/routing";
@@ -29,9 +35,14 @@ const display = Fraunces({ subsets: ["latin"], weight: ["500", "600", "700"], va
 const body = Public_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-plex-sans" });
 const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono-plex" });
 
-const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.olimsys.controlmiles";
-// The app is in closed testing: its Play listing is not public yet, so a
-// link would show "item not found". Flip to true when production is live.
+// The direct download link. utm_medium tells the button apart from the QR
+// (utm_medium=qr) in Play Console's acquisition report.
+const PLAY_STORE_URL =
+  "https://play.google.com/store/apps/details?id=com.olimsys.controlmiles" +
+  "&referrer=utm_source%3Dcontrolmiles_web%26utm_medium%3Dbutton";
+// The app is in closed testing: its Play listing is not public yet, so the
+// link and the QR would show "item not found". Launch day: flip to true and
+// the button and the QR code appear.
 const PLAY_STORE_PUBLIC = false;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -88,6 +99,23 @@ export default async function AppRequiredPage({ params }: { params: Promise<{ lo
             {t("appStoreSoon")}
           </span>
         </div>
+
+        {PLAY_STORE_PUBLIC && (
+          <div className="mt-6 hidden items-center gap-5 rounded-2xl border border-[var(--lg-line)] bg-white p-5 sm:flex">
+            <Image
+              src="/play-qr.svg"
+              alt={t("qrAlt")}
+              width={132}
+              height={132}
+              unoptimized
+              className="shrink-0"
+            />
+            <div>
+              <p className="text-sm font-semibold text-[var(--lg-ink)]">{t("scanTitle")}</p>
+              <p className="mt-1 text-xs leading-relaxed text-[var(--lg-ink-dim)]">{t("scanBody")}</p>
+            </div>
+          </div>
+        )}
 
         <p className="mt-10 text-xs leading-relaxed text-[var(--lg-ink-dim)]">
           {t("fleetNote")}{" "}
