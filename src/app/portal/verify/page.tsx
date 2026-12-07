@@ -392,8 +392,7 @@ function ReportView({ report, onReset }: { report: PortalReport; onReset: () => 
         </div>
 
         <p className="mt-4 text-xs text-muted">
-          Estimated using the IRS 2026 standard mileage rates ($0.725/mile Jan 1 – Jun 30,
-          $0.76/mile Jul 1 – Dec 31 — each trip priced at the rate in effect on its own date).
+          Estimated using the IRS standard mileage rate in effect on the day of each trip.
           CM Fleet is not affiliated with or endorsed by the IRS or any official agency.
           This is an informational estimate only, not a guaranteed deduction — consult a tax
           professional.
