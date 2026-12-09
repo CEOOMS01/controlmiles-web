@@ -131,7 +131,7 @@
     "metaTitle": "Descarga la app — ControlMiles",
     "metaDescription": "Descarga ControlMiles para Android: tus primeros 15 días son Premium completo y gratis en la app.",
     "title": "Registra cada milla desde tu teléfono",
-    "body": "ControlMiles registra tus viajes solo, guarda la ruta y la foto del odómetro, y arma el reporte para tus registros de impuestos. Gratis 15 días en Android.",
+    "body": "ControlMiles registra tus viajes solo, guarda la ruta y la foto del odómetro, y arma el reporte para fines de deducciones. Gratis 15 días en Android.",
     "steps": [
       "Descarga ControlMiles y crea tu cuenta.",
       "Tus primeros 15 días son Premium completo y gratis. Luego elige Premium mensual o anual en la app.",
@@ -145,7 +145,8 @@
     "shotAlt": "La pantalla principal de ControlMiles: vehículo, mapa en vivo, millas y el botón Iniciar",
     "appStoreSoonTop": "Muy pronto en la",
     "appStoreSoonBottom": "App Store",
-    "scanHere": "Escanea aquí"
+    "scanHere": "Escanea aquí",
+    "deductionNote": "No garantizamos las deducciones estimadas. Habla con tu preparador de impuestos para asesorarte."
   },
   "cmfleet": {
     "metaTitle": "CMFleet — registros GPS de flota | ControlMiles",

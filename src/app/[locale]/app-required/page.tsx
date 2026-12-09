@@ -168,6 +168,7 @@ export default async function AppRequiredPage({
           <p className="mt-6 max-w-[34rem] text-lg leading-relaxed text-[var(--lg-ink-dim)]">
             {t("body")}
           </p>
+          <p className="mt-2 max-w-[34rem] text-xs leading-relaxed text-[var(--lg-ink-dim)]">{t("deductionNote")}</p>
 
           {/* Phone: the store button is the way in. */}
           <div className="mt-9 flex flex-col items-start gap-3 sm:hidden">

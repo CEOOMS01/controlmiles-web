@@ -131,7 +131,7 @@
     "metaTitle": "Get the app — ControlMiles",
     "metaDescription": "Download ControlMiles for Android: your first 15 days are full Premium, free, in the app.",
     "title": "Track every mile from your phone",
-    "body": "ControlMiles records your trips by itself, keeps the route and the odometer photo, and builds the report for your tax records. Free for 15 days on Android.",
+    "body": "ControlMiles records your trips by itself, keeps the route and the odometer photo, and builds the report for your deductions. Free for 15 days on Android.",
     "steps": [
       "Download ControlMiles and create your account.",
       "Your first 15 days are full Premium, free. Then choose Premium monthly or yearly in the app.",
@@ -145,7 +145,8 @@
     "shotAlt": "The ControlMiles home screen: vehicle, live map, miles and the Start button",
     "appStoreSoonTop": "Coming soon to the",
     "appStoreSoonBottom": "App Store",
-    "scanHere": "Scan here"
+    "scanHere": "Scan here",
+    "deductionNote": "We don't guarantee the estimated deductions. Talk to your tax preparer for advice."
   },
   "cmfleet": {
     "metaTitle": "CMFleet — GPS fleet records | ControlMiles",
