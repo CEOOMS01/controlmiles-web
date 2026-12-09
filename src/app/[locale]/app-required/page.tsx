@@ -39,9 +39,21 @@ import { LandingNav, LandingFooter } from "@/components/landing-chrome";
 import { Fraunces, Public_Sans, IBM_Plex_Mono } from "next/font/google";
 import "../landing.css";
 
-const display = Fraunces({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-display" });
-const body = Public_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-plex-sans" });
-const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono-plex" });
+const display = Fraunces({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-display",
+});
+const body = Public_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-plex-sans",
+});
+const plexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-mono-plex",
+});
 
 // The direct download link. utm_medium tells the button apart from the QR
 // (utm_medium=qr) in Play Console's acquisition report.
@@ -68,7 +80,9 @@ function AppStoreSoon({ top, bottom }: { top: string; bottom: string }) {
   return (
     <div className="flex h-14 w-[14.5rem] flex-col items-center justify-center rounded-xl border-2 border-dashed border-[var(--lg-line)] text-[var(--lg-ink-dim)]">
       <span className="text-[0.7rem] leading-none">{top}</span>
-      <span className="mt-1 text-[1.05rem] font-semibold leading-none">{bottom}</span>
+      <span className="mt-1 text-[1.05rem] font-semibold leading-none">
+        {bottom}
+      </span>
     </div>
   );
 }
@@ -76,14 +90,28 @@ function AppStoreSoon({ top, bottom }: { top: string; bottom: string }) {
 // Dashed connector from the QR code out to a store, as in a printed flyer.
 function Arrow({ up = false }: { up?: boolean }) {
   return (
-    <svg aria-hidden="true" viewBox="0 0 12 40" className={`my-1.5 h-10 w-3 text-[var(--lg-blue-deep)] ${up ? "rotate-180" : ""}`}>
-      <path d="M6 2v30" stroke="currentColor" strokeWidth="1.6" strokeDasharray="3 3.5" fill="none" />
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 12 40"
+      className={`my-1.5 h-10 w-3 text-[var(--lg-blue-deep)] ${up ? "rotate-180" : ""}`}
+    >
+      <path
+        d="M6 2v30"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeDasharray="3 3.5"
+        fill="none"
+      />
       <path d="M1.5 31 6 38l4.5-7z" fill="currentColor" />
     </svg>
   );
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "getApp" });
   return {
@@ -93,7 +121,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   };
 }
 
-export default async function AppRequiredPage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function AppRequiredPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("getApp");
@@ -111,32 +143,54 @@ export default async function AppRequiredPage({ params }: { params: Promise<{ lo
           <h1 className="display text-[2.6rem] font-semibold leading-[1.04] sm:text-6xl lg:text-[4rem]">
             {t("title")}
           </h1>
-          <p className="mt-6 max-w-[34rem] text-lg leading-relaxed text-[var(--lg-ink-dim)]">{t("body")}</p>
+          <p className="mt-6 max-w-[34rem] text-lg leading-relaxed text-[var(--lg-ink-dim)]">
+            {t("body")}
+          </p>
 
           {/* Phone: the store button is the way in. */}
           <div className="mt-9 flex flex-col items-start gap-3 sm:hidden">
             <PlayButton href={PLAY_STORE_URL} label={t("googlePlay")} />
-            <AppStoreSoon top={t("appStoreSoonTop")} bottom={t("appStoreSoonBottom")} />
+            <AppStoreSoon
+              top={t("appStoreSoonTop")}
+              bottom={t("appStoreSoonBottom")}
+            />
           </div>
 
           {/* Computer: the QR code between the two stores, arrows out to each. */}
-          <div className="mt-10 hidden items-center gap-8 sm:flex">
+          <div className="mt-10 hidden sm:block">
             <div className="flex w-[14.5rem] shrink-0 flex-col items-center">
               <PlayButton href={PLAY_STORE_URL} label={t("googlePlay")} />
               <Arrow up />
-              <div className="relative rounded-[1.6rem] border border-[var(--lg-line)] bg-white p-3.5 shadow-[0_24px_48px_-26px_rgba(33,28,20,0.45)]">
-                <Image src="/play-qr.svg" alt={t("qrAlt")} width={196} height={196} unoptimized className="block" />
-                {/* The middle of the code is left clear (scripts/make-play-qr.mjs) for the mark. */}
-                <span className="absolute left-1/2 top-1/2 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-xl bg-white">
-                  <Image src="/logo_controlmiles.png" alt="" width={32} height={32} className="rounded-lg" />
-                </span>
+              <div className="rounded-[1.6rem] border border-[var(--lg-line)] bg-white p-3.5 pb-3 shadow-[0_24px_48px_-26px_rgba(33,28,20,0.45)]">
+                <div className="relative">
+                  <Image
+                    src="/play-qr.svg"
+                    alt={t("qrAlt")}
+                    width={196}
+                    height={196}
+                    unoptimized
+                    className="block"
+                  />
+                  {/* The middle of the code is left clear (scripts/make-play-qr.mjs) for the mark. */}
+                  <span className="absolute left-1/2 top-1/2 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-xl bg-white">
+                    <Image
+                      src="/logo_controlmiles.png"
+                      alt=""
+                      width={32}
+                      height={32}
+                      className="rounded-lg"
+                    />
+                  </span>
+                </div>
+                <p className="mt-2.5 text-center text-sm font-semibold text-[var(--lg-ink)]">
+                  {t("scanHere")}
+                </p>
               </div>
               <Arrow />
-              <AppStoreSoon top={t("appStoreSoonTop")} bottom={t("appStoreSoonBottom")} />
-            </div>
-            <div className="max-w-[15rem]">
-              <p className="display text-xl font-semibold leading-snug text-[var(--lg-ink)]">{t("scanTitle")}</p>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--lg-ink-dim)]">{t("scanBody")}</p>
+              <AppStoreSoon
+                top={t("appStoreSoonTop")}
+                bottom={t("appStoreSoonBottom")}
+              />
             </div>
           </div>
         </div>
@@ -162,13 +216,18 @@ export default async function AppRequiredPage({ params }: { params: Promise<{ lo
                 <span className="display flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--lg-line)] bg-white text-base font-semibold text-[var(--lg-blue-deep)]">
                   {i + 1}
                 </span>
-                <span className="pt-1.5 text-[0.95rem] leading-relaxed text-[var(--lg-ink)]">{step}</span>
+                <span className="pt-1.5 text-[0.95rem] leading-relaxed text-[var(--lg-ink)]">
+                  {step}
+                </span>
               </li>
             ))}
           </ol>
           <p className="mt-12 text-sm leading-relaxed text-[var(--lg-ink-dim)]">
             {t("fleetNote")}{" "}
-            <Link href="/fleet#pricing" className="font-semibold text-[var(--lg-blue-deep)] underline">
+            <Link
+              href="/fleet#pricing"
+              className="font-semibold text-[var(--lg-blue-deep)] underline"
+            >
               {t("fleetLink")}
             </Link>
           </p>

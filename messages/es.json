@@ -138,15 +138,14 @@
       "Si no te suscribes, la app sigue funcionando en Modo sencillo. Cancela tu suscripción cuando quieras en Google Play."
     ],
     "googlePlay": "Disponible en Google Play",
-    "scanTitle": "¿Estás en la computadora? Escanea con tu Android",
-    "scanBody": "Apunta la cámara de tu Android al código para abrir ControlMiles en Google Play.",
     "qrAlt": "Código QR para descargar ControlMiles en Google Play",
     "fleetNote": "¿Tienes una flota? El panel de controlmiles.com es para administradores de flotas.",
     "fleetLink": "Precios para flotas",
     "stepsTitle": "Cómo funciona",
     "shotAlt": "La pantalla principal de ControlMiles: vehículo, mapa en vivo, millas y el botón Iniciar",
     "appStoreSoonTop": "Muy pronto en la",
-    "appStoreSoonBottom": "App Store"
+    "appStoreSoonBottom": "App Store",
+    "scanHere": "Escanea aquí"
   },
   "cmfleet": {
     "metaTitle": "CMFleet — registros GPS de flota | ControlMiles",
