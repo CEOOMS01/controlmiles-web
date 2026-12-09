@@ -138,14 +138,15 @@
       "If you don't subscribe, the app keeps working in Simple mode. Cancel your subscription anytime in Google Play."
     ],
     "googlePlay": "Get it on Google Play",
-    "scanTitle": "On a computer? Scan to install",
+    "scanTitle": "On a computer? Scan with your Android",
     "scanBody": "Point your Android camera at the code to open ControlMiles on Google Play.",
     "qrAlt": "QR code to download ControlMiles on Google Play",
-    "appStoreSoon": "iPhone: coming soon to the App Store",
     "fleetNote": "Run a fleet? The controlmiles.com dashboard is for fleet admins.",
     "fleetLink": "Fleet pricing",
     "stepsTitle": "How it works",
-    "shotAlt": "The ControlMiles home screen: vehicle, live map, miles and the Start button"
+    "shotAlt": "The ControlMiles home screen: vehicle, live map, miles and the Start button",
+    "appStoreSoonTop": "Coming soon to the",
+    "appStoreSoonBottom": "App Store"
   },
   "cmfleet": {
     "metaTitle": "CMFleet — GPS fleet records | ControlMiles",

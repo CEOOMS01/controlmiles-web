@@ -49,6 +49,40 @@ const PLAY_STORE_URL =
   "https://play.google.com/store/apps/details?id=com.olimsys.controlmiles" +
   "&referrer=utm_source%3Dcontrolmiles_web%26utm_medium%3Dbutton";
 
+// Black, store-shaped. Not Google's badge artwork (that file comes from Google's
+// Partner Marketing Hub and must not be redrawn): the words only.
+function PlayButton({ href, label }: { href: string; label: string }) {
+  return (
+    <a
+      href={href}
+      className="inline-flex h-14 w-[14.5rem] items-center justify-center rounded-xl bg-black px-5 text-[0.95rem] font-semibold text-white transition hover:bg-[#1f1f1f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--lg-blue-deep)]"
+    >
+      {label}
+    </a>
+  );
+}
+
+// Not a link and not Apple's badge (that is only for apps already on the App Store):
+// a dashed, muted box that says it is coming.
+function AppStoreSoon({ top, bottom }: { top: string; bottom: string }) {
+  return (
+    <div className="flex h-14 w-[14.5rem] flex-col items-center justify-center rounded-xl border-2 border-dashed border-[var(--lg-line)] text-[var(--lg-ink-dim)]">
+      <span className="text-[0.7rem] leading-none">{top}</span>
+      <span className="mt-1 text-[1.05rem] font-semibold leading-none">{bottom}</span>
+    </div>
+  );
+}
+
+// Dashed connector from the QR code out to a store, as in a printed flyer.
+function Arrow({ up = false }: { up?: boolean }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 12 40" className={`my-1.5 h-10 w-3 text-[var(--lg-blue-deep)] ${up ? "rotate-180" : ""}`}>
+      <path d="M6 2v30" stroke="currentColor" strokeWidth="1.6" strokeDasharray="3 3.5" fill="none" />
+      <path d="M1.5 31 6 38l4.5-7z" fill="currentColor" />
+    </svg>
+  );
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "getApp" });
@@ -79,28 +113,30 @@ export default async function AppRequiredPage({ params }: { params: Promise<{ lo
           </h1>
           <p className="mt-6 max-w-[34rem] text-lg leading-relaxed text-[var(--lg-ink-dim)]">{t("body")}</p>
 
-          <div className="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center">
-            <a
-              href={PLAY_STORE_URL}
-              className="inline-flex h-14 items-center justify-center gap-3 rounded-full px-8 text-base font-semibold text-white shadow-[0_12px_28px_-12px_rgba(44,108,153,0.7)] transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--lg-blue-deep)]"
-              style={{ background: "var(--lg-blue-deep)" }}
-            >
-              <svg aria-hidden="true" viewBox="0 0 20 20" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M10 3v10M5.5 8.5 10 13l4.5-4.5M4 17h12" />
-              </svg>
-              {t("googlePlay")}
-            </a>
-            <p className="text-sm text-[var(--lg-ink-dim)]">{t("appStoreSoon")}</p>
+          {/* Phone: the store button is the way in. */}
+          <div className="mt-9 flex flex-col items-start gap-3 sm:hidden">
+            <PlayButton href={PLAY_STORE_URL} label={t("googlePlay")} />
+            <AppStoreSoon top={t("appStoreSoonTop")} bottom={t("appStoreSoonBottom")} />
           </div>
 
-          {/* On a computer the phone is in the other hand: the QR code, as a tear-off stub. */}
-          <div className="qr-stub mt-10 hidden max-w-md items-stretch rounded-2xl border border-[var(--lg-line)] bg-white sm:flex">
-            <div className="shrink-0 p-4">
-              <Image src="/play-qr.svg" alt={t("qrAlt")} width={120} height={120} unoptimized />
+          {/* Computer: the QR code between the two stores, arrows out to each. */}
+          <div className="mt-10 hidden items-center gap-8 sm:flex">
+            <div className="flex w-[14.5rem] shrink-0 flex-col items-center">
+              <PlayButton href={PLAY_STORE_URL} label={t("googlePlay")} />
+              <Arrow up />
+              <div className="relative rounded-[1.6rem] border border-[var(--lg-line)] bg-white p-3.5 shadow-[0_24px_48px_-26px_rgba(33,28,20,0.45)]">
+                <Image src="/play-qr.svg" alt={t("qrAlt")} width={196} height={196} unoptimized className="block" />
+                {/* The middle of the code is left clear (scripts/make-play-qr.mjs) for the mark. */}
+                <span className="absolute left-1/2 top-1/2 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-xl bg-white">
+                  <Image src="/logo_controlmiles.png" alt="" width={32} height={32} className="rounded-lg" />
+                </span>
+              </div>
+              <Arrow />
+              <AppStoreSoon top={t("appStoreSoonTop")} bottom={t("appStoreSoonBottom")} />
             </div>
-            <div className="qr-stub-tear flex flex-col justify-center py-4 pl-6 pr-5">
-              <p className="text-sm font-semibold text-[var(--lg-ink)]">{t("scanTitle")}</p>
-              <p className="mt-1.5 text-xs leading-relaxed text-[var(--lg-ink-dim)]">{t("scanBody")}</p>
+            <div className="max-w-[15rem]">
+              <p className="display text-xl font-semibold leading-snug text-[var(--lg-ink)]">{t("scanTitle")}</p>
+              <p className="mt-2 text-sm leading-relaxed text-[var(--lg-ink-dim)]">{t("scanBody")}</p>
             </div>
           </div>
         </div>
@@ -117,7 +153,7 @@ export default async function AppRequiredPage({ params }: { params: Promise<{ lo
         </div>
       </section>
 
-      <section className="mx-auto w-full max-w-6xl px-6 pb-16 sm:px-10">
+      <section className="mx-auto mt-14 w-full max-w-6xl px-6 pb-16 sm:px-10">
         <div className="border-t border-[var(--lg-line)] pt-10">
           <h2 className="display text-2xl font-semibold">{t("stepsTitle")}</h2>
           <ol className="mt-6 grid gap-8 md:grid-cols-3">
