@@ -61,15 +61,37 @@ const PLAY_STORE_URL =
   "https://play.google.com/store/apps/details?id=com.olimsys.controlmiles" +
   "&referrer=utm_source%3Dcontrolmiles_web%26utm_medium%3Dbutton";
 
-// Black, store-shaped. Not Google's badge artwork (that file comes from Google's
-// Partner Marketing Hub and must not be redrawn): the words only.
-function PlayButton({ href, label }: { href: string; label: string }) {
+// Google's own "Get it on Google Play" badge (play.google.com/intl/en_us/badges,
+// downloaded 2026-12-09; only the transparent margin around it was trimmed), in the
+// page's language. Google's rules: not redrawn or recolored, at least as big as any
+// other store badge, clear space around it.
+const PLAY_BADGES = {
+  en: { src: "/badges/google-play-en.png", width: 564, height: 168 },
+  es: { src: "/badges/google-play-es.png", width: 646, height: 192 },
+} as const;
+
+function PlayButton({
+  href,
+  label,
+  locale,
+}: {
+  href: string;
+  label: string;
+  locale: string;
+}) {
+  const badge = locale === "es" ? PLAY_BADGES.es : PLAY_BADGES.en;
   return (
     <a
       href={href}
-      className="inline-flex h-14 w-[14.5rem] items-center justify-center rounded-xl bg-black px-5 text-[0.95rem] font-semibold text-white transition hover:bg-[#1f1f1f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--lg-blue-deep)]"
+      className="block w-[14.5rem] rounded-[0.9rem] transition hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--lg-blue-deep)]"
     >
-      {label}
+      <Image
+        src={badge.src}
+        alt={label}
+        width={badge.width}
+        height={badge.height}
+        className="block h-auto w-full"
+      />
     </a>
   );
 }
@@ -78,7 +100,7 @@ function PlayButton({ href, label }: { href: string; label: string }) {
 // a dashed, muted box that says it is coming.
 function AppStoreSoon({ top, bottom }: { top: string; bottom: string }) {
   return (
-    <div className="flex h-14 w-[14.5rem] flex-col items-center justify-center rounded-xl border-2 border-dashed border-[var(--lg-line)] text-[var(--lg-ink-dim)]">
+    <div className="flex h-[4.3rem] w-[14.5rem] flex-col items-center justify-center rounded-[0.9rem] border-2 border-dashed border-[var(--lg-line)] text-[var(--lg-ink-dim)]">
       <span className="text-[0.7rem] leading-none">{top}</span>
       <span className="mt-1 text-[1.05rem] font-semibold leading-none">
         {bottom}
@@ -149,7 +171,11 @@ export default async function AppRequiredPage({
 
           {/* Phone: the store button is the way in. */}
           <div className="mt-9 flex flex-col items-start gap-3 sm:hidden">
-            <PlayButton href={PLAY_STORE_URL} label={t("googlePlay")} />
+            <PlayButton
+              href={PLAY_STORE_URL}
+              label={t("googlePlay")}
+              locale={locale}
+            />
             <AppStoreSoon
               top={t("appStoreSoonTop")}
               bottom={t("appStoreSoonBottom")}
@@ -159,7 +185,11 @@ export default async function AppRequiredPage({
           {/* Computer: the QR code between the two stores, arrows out to each. */}
           <div className="mt-10 hidden sm:block">
             <div className="flex w-[14.5rem] shrink-0 flex-col items-center">
-              <PlayButton href={PLAY_STORE_URL} label={t("googlePlay")} />
+              <PlayButton
+                href={PLAY_STORE_URL}
+                label={t("googlePlay")}
+                locale={locale}
+              />
               <Arrow up />
               <div className="rounded-[1.6rem] border border-[var(--lg-line)] bg-white p-3.5 pb-3 shadow-[0_24px_48px_-26px_rgba(33,28,20,0.45)]">
                 <div className="relative">
