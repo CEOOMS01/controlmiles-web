@@ -40,10 +40,9 @@ const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], var
 const PLAY_STORE_URL =
   "https://play.google.com/store/apps/details?id=com.olimsys.controlmiles" +
   "&referrer=utm_source%3Dcontrolmiles_web%26utm_medium%3Dbutton";
-// The app is in closed testing: its Play listing is not public yet, so the
-// link and the QR would show "item not found". Launch day: flip to true and
-// the button and the QR code appear.
-const PLAY_STORE_PUBLIC = false;
+// 2026-12-09: the app is live on Google Play (production, United States), so the
+// button and the QR code are shown. The App Store button stays "coming soon".
+const PLAY_STORE_PUBLIC = true;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
