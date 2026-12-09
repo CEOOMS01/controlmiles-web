@@ -130,23 +130,22 @@
   "getApp": {
     "metaTitle": "Descarga la app — ControlMiles",
     "metaDescription": "Descarga ControlMiles para Android: tus primeros 15 días son Premium completo y gratis en la app.",
-    "eyebrow": "CONTROLMILES PARA CONDUCTORES",
-    "title": "Descarga la app ControlMiles",
-    "body": "El registro de viajes, las fotos del odómetro, los mapas de ruta y tus reportes viven en la app móvil.",
+    "title": "Registra cada milla desde tu teléfono",
+    "body": "ControlMiles registra tus viajes solo, guarda la ruta y la foto del odómetro, y arma el reporte para tus registros de impuestos. Gratis 15 días en Android.",
     "steps": [
       "Descarga ControlMiles y crea tu cuenta.",
       "Tus primeros 15 días son Premium completo y gratis. Luego elige Premium mensual o anual en la app.",
       "Si no te suscribes, la app sigue funcionando en Modo sencillo. Cancela tu suscripción cuando quieras en Google Play."
     ],
     "googlePlay": "Disponible en Google Play",
-    "googlePlaySoon": "Muy pronto en Google Play",
-    "scanTitle": "¿Estás en la computadora? Escanea con tu teléfono",
+    "scanTitle": "¿Estás en la computadora? Escanea para instalar",
     "scanBody": "Apunta la cámara de tu Android al código para abrir ControlMiles en Google Play.",
     "qrAlt": "Código QR para descargar ControlMiles en Google Play",
-    "appStoreSoon": "App Store: muy pronto",
+    "appStoreSoon": "iPhone: muy pronto en la App Store",
     "fleetNote": "¿Tienes una flota? El panel de controlmiles.com es para administradores de flotas.",
     "fleetLink": "Precios para flotas",
-    "back": "Volver a controlmiles.com"
+    "stepsTitle": "Cómo funciona",
+    "shotAlt": "La pantalla principal de ControlMiles: vehículo, mapa en vivo, millas y el botón Iniciar"
   },
   "cmfleet": {
     "metaTitle": "CMFleet — registros GPS de flota | ControlMiles",

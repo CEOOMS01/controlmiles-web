@@ -582,3 +582,39 @@
     opacity: 0 !important;
   }
 }
+
+/* Download page (2026-12-09). The app's own dashboard, top corners rounded like the
+   phone frame in the shot (80px of 812x1596), fading out where the screen runs on. */
+.landing .app-shot {
+  border-top-left-radius: 9.85% 5.01%;
+  border-top-right-radius: 9.85% 5.01%;
+  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 96%);
+  mask-image: linear-gradient(to bottom, #000 62%, transparent 96%);
+  filter: drop-shadow(0 30px 40px rgba(33, 28, 20, 0.16));
+}
+
+/* The QR code as a tear-off stub of a mileage log: a dashed perforation between the
+   code and its caption, with a notch punched into the top and bottom edges. */
+.landing .qr-stub-tear {
+  position: relative;
+  border-left: 2px dashed var(--lg-line);
+}
+.landing .qr-stub-tear::before,
+.landing .qr-stub-tear::after {
+  content: "";
+  position: absolute;
+  left: -9px;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--lg-bg);
+  border: 1px solid var(--lg-line);
+}
+.landing .qr-stub-tear::before {
+  top: -9px;
+  clip-path: inset(50% 0 0 0);
+}
+.landing .qr-stub-tear::after {
+  bottom: -9px;
+  clip-path: inset(0 0 50% 0);
+}

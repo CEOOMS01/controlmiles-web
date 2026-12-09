@@ -130,23 +130,22 @@
   "getApp": {
     "metaTitle": "Get the app — ControlMiles",
     "metaDescription": "Download ControlMiles for Android: your first 15 days are full Premium, free, in the app.",
-    "eyebrow": "CONTROLMILES FOR DRIVERS",
-    "title": "Get the ControlMiles app",
-    "body": "Trip tracking, odometer photos, route maps and your reports all live in the mobile app.",
+    "title": "Track every mile from your phone",
+    "body": "ControlMiles records your trips by itself, keeps the route and the odometer photo, and builds the report for your tax records. Free for 15 days on Android.",
     "steps": [
       "Download ControlMiles and create your account.",
       "Your first 15 days are full Premium, free. Then choose Premium monthly or yearly in the app.",
       "If you don't subscribe, the app keeps working in Simple mode. Cancel your subscription anytime in Google Play."
     ],
     "googlePlay": "Get it on Google Play",
-    "googlePlaySoon": "Coming soon to Google Play",
-    "scanTitle": "On a computer? Scan with your phone",
+    "scanTitle": "On a computer? Scan to install",
     "scanBody": "Point your Android camera at the code to open ControlMiles on Google Play.",
     "qrAlt": "QR code to download ControlMiles on Google Play",
-    "appStoreSoon": "App Store: coming soon",
+    "appStoreSoon": "iPhone: coming soon to the App Store",
     "fleetNote": "Run a fleet? The controlmiles.com dashboard is for fleet admins.",
     "fleetLink": "Fleet pricing",
-    "back": "Back to controlmiles.com"
+    "stepsTitle": "How it works",
+    "shotAlt": "The ControlMiles home screen: vehicle, live map, miles and the Start button"
   },
   "cmfleet": {
     "metaTitle": "CMFleet — GPS fleet records | ControlMiles",

@@ -23,6 +23,14 @@
 // direct download link): both are built and wait behind PLAY_STORE_PUBLIC.
 // The QR is public/play-qr.svg, made once by scripts/make-play-qr.mjs, and is
 // shown only on wider screens: on a phone the button is the way in.
+//
+// 2026-12-09 (user: the page looked basic, "not like a professional page"): the app is
+// live on Google Play, so the page is now a real download page in the home page's
+// two-column layout: headline, the Play button and, on a computer, the QR code as a
+// tear-off stub (the mileage-log paper of the rest of the site), with the app's own
+// dashboard (public/app-dashboard.webp, cropped from the Play listing shot) on the
+// right and the three steps below. The button carries no Google Play artwork: the
+// official badge comes from Google's Partner Marketing Hub and must not be redrawn.
 import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { alternatesFor } from "@/i18n/metadata";
@@ -40,9 +48,6 @@ const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], var
 const PLAY_STORE_URL =
   "https://play.google.com/store/apps/details?id=com.olimsys.controlmiles" +
   "&referrer=utm_source%3Dcontrolmiles_web%26utm_medium%3Dbutton";
-// 2026-12-09: the app is live on Google Play (production, United States), so the
-// button and the QR code are shown. The App Store button stays "coming soon".
-const PLAY_STORE_PUBLIC = true;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -66,66 +71,73 @@ export default async function AppRequiredPage({ params }: { params: Promise<{ lo
       style={{ fontFamily: "var(--font-plex-sans), system-ui, sans-serif" }}
     >
       <LandingNav />
-      <div className="mx-auto flex w-full max-w-lg flex-1 flex-col justify-center px-6 py-16 sm:px-10">
-        <p className="mono text-xs font-medium tracking-[0.2em] text-[var(--lg-amber)]">{t("eyebrow")}</p>
-        <h1 className="display mt-4 text-3xl font-semibold leading-[1.05] sm:text-4xl">{t("title")}</h1>
-        <p className="mt-4 text-sm leading-relaxed text-[var(--lg-ink-dim)]">{t("body")}</p>
 
-        <ol className="mt-6 space-y-3 text-sm text-[var(--lg-ink)]">
-          {steps.map((step, i) => (
-            <li key={step} className="flex gap-3">
-              <span className="mono mt-0.5 text-xs font-semibold text-[var(--lg-blue-deep)]">{i + 1}</span>
-              <span>{step}</span>
-            </li>
-          ))}
-        </ol>
+      <section className="mx-auto grid w-full max-w-6xl flex-1 items-center gap-12 px-6 pt-6 sm:px-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:pt-10">
+        <div>
+          <h1 className="display text-[2.6rem] font-semibold leading-[1.04] sm:text-6xl lg:text-[4rem]">
+            {t("title")}
+          </h1>
+          <p className="mt-6 max-w-[34rem] text-lg leading-relaxed text-[var(--lg-ink-dim)]">{t("body")}</p>
 
-        <div className="mt-8 flex flex-wrap gap-3">
-          {PLAY_STORE_PUBLIC ? (
+          <div className="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center">
             <a
               href={PLAY_STORE_URL}
-              className="rounded-full px-6 py-3 text-sm font-semibold text-white transition hover:opacity-90"
+              className="inline-flex h-14 items-center justify-center gap-3 rounded-full px-8 text-base font-semibold text-white shadow-[0_12px_28px_-12px_rgba(44,108,153,0.7)] transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--lg-blue-deep)]"
               style={{ background: "var(--lg-blue-deep)" }}
             >
+              <svg aria-hidden="true" viewBox="0 0 20 20" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M10 3v10M5.5 8.5 10 13l4.5-4.5M4 17h12" />
+              </svg>
               {t("googlePlay")}
             </a>
-          ) : (
-            <span className="rounded-full border border-[var(--lg-line)] px-6 py-3 text-sm font-semibold text-[var(--lg-ink-dim)]">
-              {t("googlePlaySoon")}
-            </span>
-          )}
-          <span className="rounded-full border border-[var(--lg-line)] px-6 py-3 text-sm font-semibold text-[var(--lg-ink-dim)]">
-            {t("appStoreSoon")}
-          </span>
-        </div>
+            <p className="text-sm text-[var(--lg-ink-dim)]">{t("appStoreSoon")}</p>
+          </div>
 
-        {PLAY_STORE_PUBLIC && (
-          <div className="mt-6 hidden items-center gap-5 rounded-2xl border border-[var(--lg-line)] bg-white p-5 sm:flex">
-            <Image
-              src="/play-qr.svg"
-              alt={t("qrAlt")}
-              width={132}
-              height={132}
-              unoptimized
-              className="shrink-0"
-            />
-            <div>
+          {/* On a computer the phone is in the other hand: the QR code, as a tear-off stub. */}
+          <div className="qr-stub mt-10 hidden max-w-md items-stretch rounded-2xl border border-[var(--lg-line)] bg-white sm:flex">
+            <div className="shrink-0 p-4">
+              <Image src="/play-qr.svg" alt={t("qrAlt")} width={120} height={120} unoptimized />
+            </div>
+            <div className="qr-stub-tear flex flex-col justify-center py-4 pl-6 pr-5">
               <p className="text-sm font-semibold text-[var(--lg-ink)]">{t("scanTitle")}</p>
-              <p className="mt-1 text-xs leading-relaxed text-[var(--lg-ink-dim)]">{t("scanBody")}</p>
+              <p className="mt-1.5 text-xs leading-relaxed text-[var(--lg-ink-dim)]">{t("scanBody")}</p>
             </div>
           </div>
-        )}
+        </div>
 
-        <p className="mt-10 text-xs leading-relaxed text-[var(--lg-ink-dim)]">
-          {t("fleetNote")}{" "}
-          <Link href="/fleet#pricing" className="font-semibold text-[var(--lg-blue-deep)] underline">
-            {t("fleetLink")}
-          </Link>
-        </p>
-        <Link href="/" className="mt-3 text-xs text-[var(--lg-ink-dim)] underline">
-          {t("back")}
-        </Link>
-      </div>
+        <div className="relative mx-auto w-[15.5rem] sm:w-[19rem] lg:w-[21rem]">
+          <Image
+            src="/app-dashboard.webp"
+            alt={t("shotAlt")}
+            width={812}
+            height={1596}
+            priority
+            className="app-shot h-auto w-full"
+          />
+        </div>
+      </section>
+
+      <section className="mx-auto w-full max-w-6xl px-6 pb-16 sm:px-10">
+        <div className="border-t border-[var(--lg-line)] pt-10">
+          <h2 className="display text-2xl font-semibold">{t("stepsTitle")}</h2>
+          <ol className="mt-6 grid gap-8 md:grid-cols-3">
+            {steps.map((step, i) => (
+              <li key={step} className="flex gap-4">
+                <span className="display flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--lg-line)] bg-white text-base font-semibold text-[var(--lg-blue-deep)]">
+                  {i + 1}
+                </span>
+                <span className="pt-1.5 text-[0.95rem] leading-relaxed text-[var(--lg-ink)]">{step}</span>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-12 text-sm leading-relaxed text-[var(--lg-ink-dim)]">
+            {t("fleetNote")}{" "}
+            <Link href="/fleet#pricing" className="font-semibold text-[var(--lg-blue-deep)] underline">
+              {t("fleetLink")}
+            </Link>
+          </p>
+        </div>
+      </section>
       <LandingFooter />
     </main>
   );
