@@ -14,12 +14,12 @@
     "rights": "© 2026 ControlMiles. All rights reserved. Powered by Olimsys."
   },
   "home": {
-    "metaTitle": "ControlMiles — Mileage tracking for gig drivers",
-    "metaDescription": "GPS trip tracking, odometer verification, and automatic gig-app detection for gig drivers.",
-    "eyebrow": "GIG MILEAGE, LOGGED",
+    "metaTitle": "ControlMiles: Verified Mileage for gig drivers",
+    "metaDescription": "The mileage log that proves itself: automatic GPS trips, odometer photos read automatically and a report anyone can verify.",
+    "eyebrow": "VERIFIED MILEAGE",
     "titleLine1": "Every mile,",
     "titleLine2": "on the record.",
-    "subtitle": "Built for gig drivers — GPS trip tracking, odometer verification, and automatic gig-app detection that tracks multiple gig apps at once, switching between them dynamically as you drive.",
+    "subtitle": "The mileage log that proves itself. Built for gig drivers: GPS trip tracking, odometer verification, and automatic detection that follows several gig apps at once, switching between them as you drive.",
     "ctaSignIn": "Get the app",
     "ctaPricing": "See pricing",
     "todaysRoute": "TODAY'S ROUTE",
