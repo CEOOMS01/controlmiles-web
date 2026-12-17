@@ -1,7 +1,11 @@
 // Olympus Mont Systems LLC - ControlMiles
 // src/app/pricing/page.tsx
 //
-// 2026-12-05 (user): Basic is gone. Gig drivers get Premium only, monthly
+// 2026-12-15 (user): Basic is back, $6.99 monthly only, with automatic trips, the whole
+// history and reports, for 1 vehicle. Premium adds tolls, 5 vehicles, regular trips, work
+// hours and the odometer photo cycles. One phone per account at a time on every plan.
+//
+// 2026-12-05 (user), changed by the note above: Basic is gone. Gig drivers get Premium only, monthly
 // ($9.99) or annual ($89.99 in Google Play, 25% off 12 months). The first
 // 15 days of a new account are full Premium with no card
 // (fn_profiles_start_trial); manual Start/Stop is part of Premium when the
@@ -69,18 +73,30 @@ const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], var
 
 const gigPlans = (t: Awaited<ReturnType<typeof getTranslations>>): Plan[] => [
   {
+    name: t("plans.basicName"),
+    price: "$6.99",
+    unit: t("perDriver"),
+    tagline: t("plans.basicTagline"),
+    features: [
+      t("features.autoDetection"),
+      t("features.manualMode"),
+      t("features.perAppTagging"),
+      t("features.unlimitedHistory"),
+      t("features.oneVehicle"),
+    ],
+    cta: { label: t("startTrial"), href: "/app-required" },
+  },
+  {
     name: t("plans.premiumName"),
     price: "$9.99",
     unit: t("perDriver"),
     tagline: t("plans.premiumTagline"),
     features: [
-      t("features.autoDetection"),
-      t("features.manualMode"),
-      t("features.gpsCarousel"),
-      t("features.perAppTagging"),
-      t("features.monthlySummary"),
-      t("features.unlimitedHistory"),
+      t("features.everythingBasic"),
+      t("features.tolls"),
       t("features.fiveVehicles"),
+      t("features.regularTrips"),
+      t("features.odometerCycles"),
     ],
     cta: { label: t("startTrial"), href: "/app-required" },
   },
@@ -150,11 +166,12 @@ export default async function PricingPage({
         <p className="mt-1 text-sm text-[var(--lg-ink-dim)]">
           {t("forDriversNote")}
         </p>
-        <div className="mt-6 grid gap-5 sm:grid-cols-2">
+        <div className="mt-6 grid gap-5 md:grid-cols-3">
           {GIG_PLANS.map((p, i) => (
             <PlanCard key={p.name} plan={p} index={i} mostPopular={t("bestValue")} />
           ))}
         </div>
+        <p className="mt-5 max-w-3xl text-sm leading-relaxed text-[var(--lg-ink-dim)]">{t("onePhone")}</p>
         <div
           className="mt-6 max-w-3xl rounded-2xl border p-5"
           style={{ borderColor: "var(--lg-line)", background: "var(--lg-bg-raised)" }}

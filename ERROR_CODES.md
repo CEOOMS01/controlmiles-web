@@ -56,6 +56,10 @@ Implementations:
 | 422 | Class still in progress | `WORKDAY_BLOCK_IN_PROGRESS` from close_my_workday: end the current class before ending the day. |
 | 423 | Fleet type locked | `FLEET_TYPE_LOCKED` from set_fleet_type: the fleet type was already confirmed at onboarding; changes go through support (`support_change_fleet_type`). |
 | 424 | Fleet type owner only | `FLEET_TYPE_OWNER_ONLY` from set_fleet_type: only the fleet owner chooses the fleet type. |
+| 427 | Automatic trips need a plan | `AUTOMATIC_TRIPS_PREMIUM`: in Simple mode the driver starts and stops each trip. Mobile only. |
+| 428 | Another phone in use | `OTHER_DEVICE_ACTIVE` from fn_enforce_active_device: the account records trips on one phone at a time (gig). Mobile only. |
+| 429 | Tolls are Premium | `TOLLS_PREMIUM` from fn_trip_tolls_guard. Mobile only. |
+| 431 | Toll on a non-business trip | `TOLL_TRIP_NOT_BUSINESS` / `TOLL_TRIP_NOT_FOUND` from fn_trip_tolls_guard. Mobile only. |
 | 420 | Rate limited | Too many attempts on a rate-limited action |
 | 430 | Duplicate entry | Unique-constraint violation |
 | 440 | Subscriptions not configured | Stripe not yet set up in this environment |

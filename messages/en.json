@@ -63,12 +63,15 @@
     "subtitle": "Gig drivers subscribe from the app: pick your plan inside it and cancel anytime.",
     "mostPopular": "MOST POPULAR",
     "forDrivers": "For gig drivers",
-    "forDriversNote": "Your first 15 days are full Premium, free, no card needed. After that, Google Play bills you monthly or yearly (App Store coming soon). Download the app, pick your plan inside it, cancel anytime.",
+    "forDriversNote": "Your first 15 days are full Premium, free, no card needed. After that, Google Play bills you for the plan you pick (App Store coming soon). Download the app, pick your plan inside it, cancel anytime.",
     "getApp": "Get the app",
     "perDriver": "/ driver / month",
     "perDriverYear": "/ driver / year",
     "bestValue": "BEST VALUE",
+    "onePhone": "On every plan, one phone records your trips at a time. Changing phones takes one tap.",
     "plans": {
+      "basicName": "Basic",
+      "basicTagline": "Your miles, recorded by themselves.",
       "premiumName": "Premium Monthly",
       "premiumTagline": "Everything a real audit can lean on.",
       "starterName": "Starter",
@@ -112,12 +115,17 @@
       "safetyScores": "Driver safety scores",
       "fuelAlerts": "Fuel anomaly alerts",
       "manualMode": "Prefer manual? Turn automatic off and use Start/Stop",
+      "everythingBasic": "Everything in Basic",
+      "tolls": "Tolls on business and gig-app trips, for deduction purposes: amount, receipt photo, and in your PDF and CSV",
+      "oneVehicle": "1 vehicle",
+      "regularTrips": "Regular trips and work hours that categorize by themselves",
+      "odometerCycles": "Odometer photos weekly, twice a month, monthly or yearly",
       "everythingPremium": "Everything in Premium Monthly",
       "oneChargeYear": "One payment a year; turn off renewal anytime in Google Play"
     },
     "disclaimer": "Prices in USD; taxes may apply. Not tax or financial advice.",
     "simpleModeTitle": "After the trial: Simple mode",
-    "simpleModeNote": "If you don't subscribe, the app keeps working in Simple mode, with limits: you start and stop every trip yourself (up to 40 a month), 1 vehicle, the last 30 days of history and one report sent to your email. Premium brings back automatic trips, your whole history and unlimited reports.",
+    "simpleModeNote": "If you don't subscribe, the app keeps working in Simple mode, with limits: you start and stop every trip yourself (up to 40 a month), 1 vehicle, the last 30 days of history and one report sent to your email. Any plan brings back automatic trips, your whole history and unlimited reports.",
     "startTrial": "Start 15-day free trial"
   },
   "portalCta": {
@@ -134,7 +142,7 @@
     "body": "ControlMiles records your trips by itself, keeps the route and the odometer photo, and builds the report for your deductions. Free for 15 days on Android.",
     "steps": [
       "Download ControlMiles and create your account.",
-      "Your first 15 days are full Premium, free. Then choose Premium monthly or yearly in the app.",
+      "Your first 15 days are full Premium, free. Then choose Basic or Premium in the app.",
       "If you don't subscribe, the app keeps working in Simple mode. Cancel your subscription anytime in Google Play."
     ],
     "googlePlay": "Get it on Google Play",

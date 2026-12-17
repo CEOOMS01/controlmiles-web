@@ -63,12 +63,15 @@
     "subtitle": "Los conductores gig se suscriben desde la app: elige tu plan dentro de ella y cancela cuando quieras.",
     "mostPopular": "MÁS POPULAR",
     "forDrivers": "Para conductores gig",
-    "forDriversNote": "Tus primeros 15 días son Premium completo, gratis y sin tarjeta. Después, Google Play te cobra cada mes o cada año (App Store muy pronto). Descarga la app, elige tu plan dentro de ella y cancela cuando quieras.",
+    "forDriversNote": "Tus primeros 15 días son Premium completo, gratis y sin tarjeta. Después, Google Play te cobra el plan que elijas (App Store muy pronto). Descarga la app, elige tu plan dentro de ella y cancela cuando quieras.",
     "getApp": "Descargar la app",
     "perDriver": "/ conductor / mes",
     "perDriverYear": "/ conductor / año",
     "bestValue": "MEJOR PRECIO",
+    "onePhone": "En todos los planes, un solo teléfono registra tus viajes a la vez. Cambiar de teléfono es un toque.",
     "plans": {
+      "basicName": "Basic",
+      "basicTagline": "Tus millas, registradas solas.",
       "premiumName": "Premium mensual",
       "premiumTagline": "Todo en lo que una auditoría real puede apoyarse.",
       "starterName": "Starter",
@@ -112,12 +115,17 @@
       "safetyScores": "Puntuación de seguridad de conductores",
       "fuelAlerts": "Alertas de consumo de combustible",
       "manualMode": "¿Prefieres manual? Apaga el automático y usa Iniciar/Detener",
+      "everythingBasic": "Todo lo de Basic",
+      "tolls": "Peajes de viajes de negocios y apps gig, para fines de deducciones: monto, foto del recibo, y en tu PDF y CSV",
+      "oneVehicle": "1 vehículo",
+      "regularTrips": "Viajes habituales y horario de trabajo que se clasifican solos",
+      "odometerCycles": "Fotos del odómetro por semana, quincena, mes o año",
       "everythingPremium": "Todo lo de Premium mensual",
       "oneChargeYear": "Un solo pago al año; apaga la renovación cuando quieras en Google Play"
     },
     "disclaimer": "Precios en USD; pueden aplicar impuestos. Esto no es asesoramiento fiscal ni financiero.",
     "simpleModeTitle": "Después de la prueba: Modo sencillo",
-    "simpleModeNote": "Si no te suscribes, la app sigue funcionando en Modo sencillo, con límites: inicias y terminas cada viaje tú (hasta 40 al mes), 1 vehículo, los últimos 30 días de historial y un solo reporte enviado a tu correo. Premium te devuelve los viajes automáticos, todo tu historial y reportes ilimitados.",
+    "simpleModeNote": "Si no te suscribes, la app sigue funcionando en Modo sencillo, con límites: inicias y terminas cada viaje tú (hasta 40 al mes), 1 vehículo, los últimos 30 días de historial y un solo reporte enviado a tu correo. Cualquier plan te devuelve los viajes automáticos, todo tu historial y reportes ilimitados.",
     "startTrial": "Prueba gratis 15 días"
   },
   "portalCta": {
@@ -134,7 +142,7 @@
     "body": "ControlMiles registra tus viajes solo, guarda la ruta y la foto del odómetro, y arma el reporte para fines de deducciones. Gratis 15 días en Android.",
     "steps": [
       "Descarga ControlMiles y crea tu cuenta.",
-      "Tus primeros 15 días son Premium completo y gratis. Luego elige Premium mensual o anual en la app.",
+      "Tus primeros 15 días son Premium completo y gratis. Luego elige Basic o Premium en la app.",
       "Si no te suscribes, la app sigue funcionando en Modo sencillo. Cancela tu suscripción cuando quieras en Google Play."
     ],
     "googlePlay": "Disponible en Google Play",

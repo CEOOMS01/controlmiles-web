@@ -28,7 +28,8 @@
 // live on Google Play, so the page is now a real download page in the home page's
 // two-column layout: headline, the Play button and, on a computer, the QR code as a
 // tear-off stub (the mileage-log paper of the rest of the site), with the app's own
-// dashboard (public/app-dashboard.webp, cropped from the Play listing shot) on the
+// dashboard (public/app-dashboard-<en|es>.webp: the home screen of app 87, drawn by the app's own
+// code on 2026-12-17; it was the old app's screen before) on the
 // right and the three steps below. The button carries no Google Play artwork: the
 // official badge comes from Google's Partner Marketing Hub and must not be redrawn.
 import Image from "next/image";
@@ -228,7 +229,7 @@ export default async function AppRequiredPage({
 
         <div className="relative mx-auto w-[15.5rem] sm:w-[19rem] lg:w-[21rem]">
           <Image
-            src="/app-dashboard.webp"
+            src={locale === "es" ? "/app-dashboard-es.webp" : "/app-dashboard-en.webp"}
             alt={t("shotAlt")}
             width={812}
             height={1596}

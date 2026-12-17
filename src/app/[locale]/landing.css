@@ -586,9 +586,10 @@
 /* Download page (2026-12-09). The app's own dashboard, top corners rounded like the
    phone frame in the shot (80px of 812x1596), fading out where the screen runs on. */
 .landing .app-shot {
-  border-top-left-radius: 9.85% 5.01%;
-  border-top-right-radius: 9.85% 5.01%;
-  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 96%);
-  mask-image: linear-gradient(to bottom, #000 62%, transparent 96%);
-  filter: drop-shadow(0 30px 40px rgba(33, 28, 20, 0.16));
+  /* The whole home screen of the app (2026-12-17): no fade at the bottom, where the
+     possible deduction and "Automatic log on" are; an edge and a shadow set it apart from
+     the page, which has the same cream as the app. */
+  border-radius: 8% / 4.1%;
+  border: 1px solid var(--lg-line);
+  box-shadow: 0 30px 40px rgba(33, 28, 20, 0.16);
 }
