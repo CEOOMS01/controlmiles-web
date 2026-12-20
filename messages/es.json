@@ -7,6 +7,8 @@
     "cmfleet": "CMFleet"
   },
   "footer": {
+    "guideRate": "Tarifa de millaje IRS 2026",
+    "guideLog": "Guía del registro de millas",
     "privacy": "Política de Privacidad",
     "termsOfUse": "Términos de Uso",
     "terms": "Términos del Servicio",

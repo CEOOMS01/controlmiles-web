@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 const BASE = "https://controlmiles.com";
-const PAGES = ["", "/fleet", "/pricing", "/privacy", "/privacy/fleet", "/terms", "/terms/fleet", "/terms-of-use", "/delete-account", "/delete-data"];
+const PAGES = ["", "/fleet", "/pricing", "/guides/irs-mileage-rate-2026", "/guides/mileage-log-for-taxes", "/privacy", "/privacy/fleet", "/terms", "/terms/fleet", "/terms-of-use", "/delete-account", "/delete-data"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return PAGES.map((path) => ({

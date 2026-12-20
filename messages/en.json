@@ -7,6 +7,8 @@
     "cmfleet": "CMFleet"
   },
   "footer": {
+    "guideRate": "IRS mileage rate 2026",
+    "guideLog": "Mileage log guide",
     "privacy": "Privacy Policy",
     "termsOfUse": "Terms of Use",
     "terms": "Terms of Service",

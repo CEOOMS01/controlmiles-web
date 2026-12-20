@@ -108,6 +108,12 @@ export async function LandingFooter() {
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-6 py-10 text-xs text-[var(--lg-ink-dim)] sm:flex-row sm:items-center sm:justify-between sm:px-10">
         <span className="display font-medium">ControlMiles</span>
         <nav className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <Link href="/guides/irs-mileage-rate-2026" className="transition hover:text-[var(--lg-ink)]">
+            {t("guideRate")}
+          </Link>
+          <Link href="/guides/mileage-log-for-taxes" className="transition hover:text-[var(--lg-ink)]">
+            {t("guideLog")}
+          </Link>
           <Link href="/portal/verify" className="transition hover:text-[var(--lg-ink)]">
             {t("verifyReport")}
           </Link>
