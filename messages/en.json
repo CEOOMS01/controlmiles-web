@@ -41,7 +41,7 @@
       "detectionTitle": "Automatic gig-app detection",
       "detectionBody": "Runs multiple gig apps at once and switches between them dynamically as you drive, detecting and excluding anything that looks faked or spoofed.",
       "odometerTitle": "Odometer, verified",
-      "odometerBody": "Snap a photo at start and end — we read the number automatically, so your mileage has real proof behind it, not just a GPS guess.",
+      "odometerBody": "An odometer photo, read automatically: once a year, and weekly or monthly with Premium. Your miles have real proof behind them, not just a GPS guess.",
       "recordTitle": "Your record, protected",
       "recordBody": "Every trip is locked in the moment it's logged. If anything about it ever changes afterward, it shows up right away."
     },
