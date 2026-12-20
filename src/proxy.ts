@@ -75,7 +75,9 @@ function isNonLocalizedRoute(pathname: string) {
     // Driving-school student/parent portal (link with a token, no account).
     pathname.startsWith("/student/") ||
     // Driving school public booking page (2026-10-20).
-    pathname.startsWith("/book/")
+    pathname.startsWith("/book/") ||
+    // Short link to Google Play (src/app/play/, 2026-12-19).
+    /^\/play(\/|$)/.test(pathname)
   );
 }
 
