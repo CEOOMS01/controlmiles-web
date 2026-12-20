@@ -26,3 +26,21 @@ export function alternatesFor(path: string, locale: string) {
     languages: { ...languages, "x-default": `${SITE}${clean}` },
   };
 }
+
+/** Social-share tags (Open Graph + Twitter) for a translated page. Without
+ *  them a shared link shows no title or description. */
+export function socialFor(title: string, description: string, path: string, locale: string) {
+  const { canonical } = alternatesFor(path, locale);
+  return {
+    openGraph: {
+      title,
+      description,
+      url: canonical,
+      siteName: "ControlMiles",
+      type: "website" as const,
+      locale: locale === "es" ? "es_US" : "en_US",
+      images: [{ url: `${SITE}/logo_controlmiles.png`, alt: "ControlMiles" }],
+    },
+    twitter: { card: "summary" as const, title, description },
+  };
+}

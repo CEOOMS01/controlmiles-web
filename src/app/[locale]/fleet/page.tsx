@@ -15,7 +15,7 @@
 import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Fraunces, Public_Sans, IBM_Plex_Mono } from "next/font/google";
-import { alternatesFor } from "@/i18n/metadata";
+import { alternatesFor, socialFor } from "@/i18n/metadata";
 import { Link } from "@/i18n/routing";
 import { LandingNav, LandingFooter } from "@/components/landing-chrome";
 import { PlanCard } from "@/components/plan-card";
@@ -39,6 +39,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     title: t("metaTitle"),
     description: t("metaDescription"),
     alternates: alternatesFor("/fleet", locale),
+    ...socialFor(t("metaTitle"), t("metaDescription"), "/fleet", locale),
   };
 }
 

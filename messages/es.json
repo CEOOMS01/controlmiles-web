@@ -14,8 +14,8 @@
     "rights": "© 2026 ControlMiles. Todos los derechos reservados. Powered by Olimsys."
   },
   "home": {
-    "metaTitle": "ControlMiles: Verified Mileage para conductores gig",
-    "metaDescription": "El registro de millas que se comprueba solo: viajes GPS automáticos, foto del odómetro leída sola y un reporte que cualquiera puede verificar.",
+    "metaTitle": "App para registrar millas de conductores gig | ControlMiles",
+    "metaDescription": "Registro automático de millas por GPS para conductores de rideshare y delivery: foto del odómetro, viajes por app gig y un reporte listo para impuestos. 15 días gratis.",
     "eyebrow": "VERIFIED MILEAGE",
     "titleLine1": "Cada milla,",
     "titleLine2": "documentada.",
@@ -56,8 +56,8 @@
     }
   },
   "pricing": {
-    "metaTitle": "Precios — ControlMiles",
-    "metaDescription": "Precios simples para conductores gig. Registro de millas, verificación de odómetro y reportes listos para auditoría.",
+    "metaTitle": "Precios del registro de millas: desde $6.99 al mes | ControlMiles",
+    "metaDescription": "Registro de millas para conductores gig desde $6.99 al mes: Basic $6.99, Premium $9.99 o $89.99 al año. Viajes automáticos, verificación de odómetro y reportes para auditoría.",
     "eyebrow": "PRECIOS",
     "title": "Precios simples para conductores gig.",
     "subtitle": "Los conductores gig se suscriben desde la app: elige tu plan dentro de ella y cancela cuando quieras.",
@@ -157,7 +157,7 @@
     "deductionNote": "No garantizamos las deducciones estimadas. Habla con tu preparador de impuestos para asesorarte."
   },
   "cmfleet": {
-    "metaTitle": "CMFleet — registros GPS de flota | ControlMiles",
+    "metaTitle": "Rastreo GPS de flotas sin hardware | CMFleet de ControlMiles",
     "metaDescription": "CMFleet deja cada vehículo en el registro: viajes GPS, fotos del odómetro, inspecciones y reportes desde el teléfono de tus conductores. Sin hardware, pago mensual.",
     "hero": {
       "eyebrow": "CMFLEET POR CONTROLMILES",

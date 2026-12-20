@@ -60,7 +60,7 @@
 // PDF export/report history.
 
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { alternatesFor } from "@/i18n/metadata";
+import { alternatesFor, socialFor } from "@/i18n/metadata";
 import { LandingNav, LandingFooter } from "@/components/landing-chrome";
 import { Fraunces, Public_Sans, IBM_Plex_Mono } from "next/font/google";
 import { type Plan } from "@/lib/fleet-plans";
@@ -123,6 +123,7 @@ export async function generateMetadata({
     title: t("metaTitle"),
     description: t("metaDescription"),
     alternates: alternatesFor("/pricing", locale),
+    ...socialFor(t("metaTitle"), t("metaDescription"), "/pricing", locale),
   };
 }
 

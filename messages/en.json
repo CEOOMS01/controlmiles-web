@@ -14,8 +14,8 @@
     "rights": "© 2026 ControlMiles. All rights reserved. Powered by Olimsys."
   },
   "home": {
-    "metaTitle": "ControlMiles: Verified Mileage for gig drivers",
-    "metaDescription": "The mileage log that proves itself: automatic GPS trips, odometer photos read automatically and a report anyone can verify.",
+    "metaTitle": "Mileage Tracker App for Gig Drivers | ControlMiles",
+    "metaDescription": "Automatic GPS mileage tracker for rideshare and delivery drivers: odometer photos, trips tagged by gig app and an audit-ready mileage log for taxes. 15 days free.",
     "eyebrow": "VERIFIED MILEAGE",
     "titleLine1": "Every mile,",
     "titleLine2": "on the record.",
@@ -56,8 +56,8 @@
     }
   },
   "pricing": {
-    "metaTitle": "Pricing — ControlMiles",
-    "metaDescription": "Simple pricing for gig drivers. Mileage tracking, odometer verification and audit-ready reports.",
+    "metaTitle": "Mileage Tracker Pricing: from $6.99 a Month | ControlMiles",
+    "metaDescription": "Mileage tracking for gig drivers from $6.99 a month: Basic $6.99, Premium $9.99 or $89.99 a year. Automatic trips, odometer verification and audit-ready reports.",
     "eyebrow": "PRICING",
     "title": "Simple pricing for gig drivers.",
     "subtitle": "Gig drivers subscribe from the app: pick your plan inside it and cancel anytime.",
@@ -157,7 +157,7 @@
     "deductionNote": "We don't guarantee the estimated deductions. Talk to your tax preparer for advice."
   },
   "cmfleet": {
-    "metaTitle": "CMFleet — GPS fleet records | ControlMiles",
+    "metaTitle": "Fleet GPS Tracking Without Hardware | CMFleet by ControlMiles",
     "metaDescription": "CMFleet puts every vehicle on the record: GPS trips, odometer photos, inspections and reports from your drivers' phones. No hardware, billed monthly.",
     "hero": {
       "eyebrow": "CMFLEET BY CONTROLMILES",

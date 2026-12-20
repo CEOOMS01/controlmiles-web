@@ -1,5 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { alternatesFor } from "@/i18n/metadata";
+import { alternatesFor, socialFor } from "@/i18n/metadata";
 import { Link } from "@/i18n/routing";
 import { Fraunces, Public_Sans, IBM_Plex_Mono } from "next/font/google";
 import { LandingNav, LandingFooter } from "@/components/landing-chrome";
@@ -24,6 +24,39 @@ const plexMono = IBM_Plex_Mono({
   variable: "--font-mono-plex",
 });
 
+// Structured data for search engines: the app, where to get it and what it
+// costs. Prices must match the plans on /pricing.
+const PLAY_URL = "https://play.google.com/store/apps/details?id=com.olimsys.controlmiles";
+function appJsonLd(description: string) {
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      name: "ControlMiles",
+      url: "https://controlmiles.com",
+      logo: "https://controlmiles.com/logo_controlmiles.png",
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "MobileApplication",
+      name: "ControlMiles",
+      operatingSystem: "ANDROID",
+      applicationCategory: "BusinessApplication",
+      description,
+      installUrl: PLAY_URL,
+      url: "https://controlmiles.com",
+      offers: {
+        "@type": "AggregateOffer",
+        priceCurrency: "USD",
+        lowPrice: "6.99",
+        highPrice: "89.99",
+        offerCount: 3,
+        url: "https://controlmiles.com/pricing",
+      },
+    },
+  ];
+}
+
 const ROUTE_D = "M 8 210 C 120 210, 140 60, 260 60 S 420 210, 520 150 S 640 40, 740 90";
 
 export async function generateMetadata({
@@ -37,6 +70,7 @@ export async function generateMetadata({
     title: t("metaTitle"),
     description: t("metaDescription"),
     alternates: alternatesFor("/", locale),
+    ...socialFor(t("metaTitle"), t("metaDescription"), "/", locale),
   };
 }
 
@@ -55,6 +89,12 @@ export default async function Home({
       className={`landing ${display.variable} ${body.variable} ${plexMono.variable}`}
       style={{ fontFamily: "var(--font-plex-sans), system-ui, sans-serif" }}
     >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(appJsonLd((await getTranslations({ locale, namespace: "home" }))("metaDescription"))).replace(/</g, "\\u003c"),
+        }}
+      />
       <LandingNav />
       <Hero />
       <StatsStrip />

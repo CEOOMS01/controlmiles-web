@@ -16,6 +16,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://controlmiles.com"),
   title: "CM Fleet — Fleet and driving school management",
   description:
     "GPS trip tracking, odometer verification, schedules and payments for fleets, school buses and driving schools.",
