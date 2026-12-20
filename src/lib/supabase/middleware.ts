@@ -39,8 +39,8 @@ function buildCsp(nonce: string, frameAncestors = "'none'") {
     "worker-src 'self' blob:",
     // Address search runs on our server (src/lib/geocode.ts): the browser no longer calls
     // any geocoder, so none is listed here (Photon was removed 2026-10-24).
-    // cgc-cre.vercel.app: CGC Core, where the pageview beacon
-    // (src/components/pageview-beacon.tsx) reports to (2026-09-21).
+    // Page views go to Vercel Web Analytics on our own domain (/_vercel/insights,
+    // src/components/site-analytics.tsx), covered by 'self'.
     // protomaps.github.io: glyphs (.pbf) + sprite JSON for the fleet
     // map's basemap style, fetched via fetch()/XHR, not <img>.
     // controlmiles-tiles.integrations-55b.workers.dev: the Worker that serves the
@@ -50,7 +50,7 @@ function buildCsp(nonce: string, frameAncestors = "'none'") {
     // itself (NEXT_PUBLIC_FLEET_MAP_PMTILES_URL) -- *.r2.dev covers
     // Cloudflare's default public bucket subdomain; replace/extend with
     // your own custom domain once the bucket uses one instead.
-    "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cgc-cre.vercel.app https://protomaps.github.io https://*.r2.dev https://controlmiles-tiles.integrations-55b.workers.dev https://challenges.cloudflare.com",
+    "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://protomaps.github.io https://*.r2.dev https://controlmiles-tiles.integrations-55b.workers.dev https://challenges.cloudflare.com",
     // 'none' everywhere except a driving school's public booking page
     // (/book/<slug>), which the school may embed on its own site
     // (ds_public_origins; see proxy.ts).
