@@ -34,6 +34,13 @@ export function publicProjects(): Project[] {
   return out;
 }
 
+/** The project gig drivers' accounts live in: its own when configured, else the default one. */
+export function gigAccountsProject(): Config {
+  const c = config("gig") ?? config("fleet");
+  if (!c) throw new Error("No Supabase project is configured");
+  return c;
+}
+
 /** A cookie-less client with the publishable key for [project]: anonymous by design. */
 export function anonClient(project: Project) {
   const c = config(project);

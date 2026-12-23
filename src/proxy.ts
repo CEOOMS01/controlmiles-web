@@ -76,6 +76,8 @@ function isNonLocalizedRoute(pathname: string) {
     pathname.startsWith("/student/") ||
     // Driving school public booking page (2026-10-20).
     pathname.startsWith("/book/") ||
+    // A connected app asking a driver for permission (src/app/connect/, 2026-12-22).
+    /^\/connect(\/|$)/.test(pathname) ||
     // Short link to Google Play (src/app/play/, 2026-12-19).
     /^\/play(\/|$)/.test(pathname)
   );
