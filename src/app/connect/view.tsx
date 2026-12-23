@@ -13,10 +13,10 @@ export function Shell({ children }: { children: ReactNode }) {
     <div className="connect-page flex flex-1 flex-col bg-background text-foreground">
       <header className="border-b border-border bg-surface">
         <div className="flex h-16 items-center justify-end gap-2.5 px-6">
+          <Image src="/logo_controlmiles.png" alt="" width={32} height={32} priority />
           <span className={`${display.className} text-xl font-semibold`}>
             Control<span className="text-accent">Miles</span>
           </span>
-          <Image src="/logo_controlmiles.png" alt="" width={32} height={32} priority />
         </div>
       </header>
       <main className="mx-auto w-full max-w-5xl flex-1 px-6 py-10 md:py-20">{children}</main>
