@@ -6,8 +6,8 @@ const APP_LOGOS: Record<string, string> = { ledgiproof: "/connect/ledgiproof.png
 
 export function Shell({ children }: { children: ReactNode }) {
   return (
-    <div className="flex flex-1 flex-col bg-surface">
-      <header className="border-b border-border">
+    <div className="connect-page flex flex-1 flex-col bg-background text-foreground">
+      <header className="border-b border-border bg-surface">
         <div className="flex h-16 items-center justify-end gap-2.5 px-6">
           <span className="text-[15px] font-semibold tracking-tight">ControlMiles</span>
           <Image src="/logo_controlmiles.png" alt="" width={32} height={32} priority />

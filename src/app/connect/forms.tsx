@@ -15,7 +15,7 @@ const none: ConnectState = { error: null };
 const BUTTON =
   "inline-flex w-full items-center justify-center gap-2.5 rounded-lg px-4 py-2.5 text-[15px] font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60";
 const PRIMARY = `${BUTTON} bg-accent text-accent-foreground hover:opacity-90`;
-const SECONDARY = `${BUTTON} border border-border-strong bg-surface hover:bg-background`;
+const SECONDARY = `${BUTTON} border border-border-strong bg-surface hover:border-muted`;
 
 function FormError({ text }: { text: string | null }) {
   return text ? (

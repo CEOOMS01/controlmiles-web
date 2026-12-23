@@ -127,3 +127,19 @@ body {
 ::selection {
   background: color-mix(in srgb, var(--accent) 22%, transparent);
 }
+
+/* The page where a driver connects an app (src/app/connect/): always light, in LedgiProof's colors
+   (user choice, 2026-12-22), whatever the device's theme. Last in the file so it wins over night. */
+:root:has(.connect-page) {
+  --background: #f3eff1;
+  --surface: #ffffff;
+  --border: #ddd3d9;
+  --border-strong: #c7bac2;
+  --foreground: #2b2430;
+  --muted: #6e6472;
+  --accent: #6e5873;
+  --accent-foreground: #ffffff;
+  --danger: #b5524f;
+  --success: #3f7d5d;
+  color-scheme: light;
+}
