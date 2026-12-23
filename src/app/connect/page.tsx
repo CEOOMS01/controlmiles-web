@@ -1,25 +1,12 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import type { ReactNode } from "react";
 import { createGigClient } from "@/lib/supabase/gig-server";
-import { ConsentForm, DisconnectButton, SignInForms, SignedInAs } from "./forms";
+import { CancelButton, ConsentForm, DisconnectButton, SignInForms, SignedInAs } from "./forms";
 import { connectQuery, parseConnectRequest } from "./request";
+import { Heading, RequestView, Shell } from "./view";
 
 export const metadata: Metadata = { title: "Connected apps — ControlMiles", robots: { index: false } };
 
 type Grant = { id: string; app_name: string; created_at: string };
-
-function Shell({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <main className="flex flex-1 items-center justify-center px-4 py-16">
-      <div className="w-full max-w-sm">
-        <Image src="/logo_controlmiles.png" alt="ControlMiles" width={48} height={48} className="mb-6 rounded-xl" priority />
-        <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
-        {children}
-      </div>
-    </main>
-  );
-}
 
 // With a request (request.ts): sign in, then allow or not. Without one: the apps connected and how to end them.
 export default async function ConnectPage({
@@ -45,34 +32,45 @@ export default async function ConnectPage({
   // Something asked, but not a request we know: never offer a sign-in for it.
   if (!appName && (request || params.has("client_id"))) {
     return (
-      <Shell title="This connection request is not valid">
-        <p className="mt-2 text-sm text-muted">Go back to the app you came from and try again.</p>
+      <Shell>
+        <Heading>This connection request is not valid</Heading>
+        <p className="mt-3 text-[15px] text-muted">Go back to the app you came from and try again.</p>
       </Shell>
     );
   }
 
+  const googleFailed = params.get("oauth_error") === "1";
   const {
     data: { user },
   } = await supabase.auth.getUser();
 
-  if (!user) {
+  if (request && appName) {
     return (
-      <Shell title={appName ? `Connect ${appName}` : "Connected apps"}>
-        <p className="mt-2 mb-8 text-sm text-muted">Sign in with your ControlMiles account.</p>
-        <SignInForms request={query} googleFailed={params.get("oauth_error") === "1"} />
-      </Shell>
+      <RequestView clientId={request.clientId} appName={appName}>
+        {user ? (
+          <>
+            <SignedInAs email={user.email ?? ""} request={query} />
+            <ConsentForm request={query} />
+          </>
+        ) : (
+          <>
+            <h2 className="mb-6 text-lg font-semibold tracking-tight">Sign in with your ControlMiles account</h2>
+            <SignInForms request={query} googleFailed={googleFailed} />
+            <CancelButton request={query} />
+          </>
+        )}
+      </RequestView>
     );
   }
 
-  if (appName) {
+  if (!user) {
     return (
-      <Shell title={`${appName} wants to see your business trips`}>
-        <SignedInAs email={user.email ?? ""} request={query} />
-        <p className="mt-6 text-sm">
-          {appName} will see the date, miles, gig app and purpose of your business trips. It won&apos;t see your
-          personal trips, your routes or your password.
-        </p>
-        <ConsentForm request={query} />
+      <Shell>
+        <div className="mx-auto max-w-sm">
+          <Heading>Connected apps</Heading>
+          <p className="mt-3 mb-8 text-[15px] text-muted">Sign in with your ControlMiles account.</p>
+          <SignInForms request="" googleFailed={googleFailed} />
+        </div>
       </Shell>
     );
   }
@@ -80,7 +78,9 @@ export default async function ConnectPage({
   const { data } = await supabase.rpc("connector_my_grants");
   const grants = (data ?? []) as Grant[];
   return (
-    <Shell title="Connected apps">
+    <Shell>
+      <Heading>Connected apps</Heading>
+      <div className="mt-6" />
       <SignedInAs email={user.email ?? ""} request="" />
       {grants.length === 0 ? (
         <p className="mt-6 text-sm text-muted">No apps connected.</p>
