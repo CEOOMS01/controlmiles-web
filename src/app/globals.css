@@ -128,18 +128,18 @@ body {
   background: color-mix(in srgb, var(--accent) 22%, transparent);
 }
 
-/* The page where a driver connects an app (src/app/connect/): always light, in LedgiProof's colors
-   (user choice, 2026-12-22), whatever the device's theme. Last in the file so it wins over night. */
+/* The page where a driver connects an app (src/app/connect/): always light, in the ControlMiles app's own
+   colors (user choice, 2026-12-22), whatever the device's theme. Last in the file so it wins over night. */
 :root:has(.connect-page) {
-  --background: #f3eff1;
+  --background: #faf6ee;
   --surface: #ffffff;
-  --border: #ddd3d9;
-  --border-strong: #c7bac2;
-  --foreground: #2b2430;
-  --muted: #6e6472;
-  --accent: #6e5873;
+  --border: #e3d9c4;
+  --border-strong: #cfc3a8;
+  --foreground: #2e281f;
+  --muted: #6b6250;
+  --accent: #2c6c99;
   --accent-foreground: #ffffff;
-  --danger: #b5524f;
-  --success: #3f7d5d;
+  --danger: #c0262d;
+  --success: #18794e;
   color-scheme: light;
 }

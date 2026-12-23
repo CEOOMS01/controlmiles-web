@@ -1,5 +1,9 @@
+import { Fraunces } from "next/font/google";
 import Image from "next/image";
 import type { ReactNode } from "react";
+
+// The website's own display face.
+const display = Fraunces({ subsets: ["latin"], weight: ["600"] });
 
 // The registered apps' own logos (public/connect/); an app without one shows only its name.
 const APP_LOGOS: Record<string, string> = { ledgiproof: "/connect/ledgiproof.png" };
@@ -9,7 +13,9 @@ export function Shell({ children }: { children: ReactNode }) {
     <div className="connect-page flex flex-1 flex-col bg-background text-foreground">
       <header className="border-b border-border bg-surface">
         <div className="flex h-16 items-center justify-end gap-2.5 px-6">
-          <span className="text-[15px] font-semibold tracking-tight">ControlMiles</span>
+          <span className={`${display.className} text-xl font-semibold`}>
+            Control<span className="text-accent">Miles</span>
+          </span>
           <Image src="/logo_controlmiles.png" alt="" width={32} height={32} priority />
         </div>
       </header>
@@ -19,7 +25,11 @@ export function Shell({ children }: { children: ReactNode }) {
 }
 
 export function Heading({ children }: { children: ReactNode }) {
-  return <h1 className="text-[1.75rem] leading-tight font-semibold tracking-tight text-balance md:text-4xl">{children}</h1>;
+  return (
+    <h1 className={`${display.className} text-[1.75rem] leading-tight font-semibold text-balance md:text-4xl`}>
+      {children}
+    </h1>
+  );
 }
 
 function Mark({ allowed }: { allowed: boolean }) {
